@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Timetable - Sem 4 - Batch 1C11</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; margin: 20px; background: #f7f7f9; color: #000; }
+  .header { text-align: center; margin-bottom: 6px; }
+  .header h1 { font-size: 16px; margin: 2px 0; }
+  .header h2 { font-size: 14px; margin: 2px 0; font-weight: normal; }
+  .header h3 { font-size: 13px; margin: 2px 0; font-weight: normal; }
+  .status-bar { max-width: 1000px; margin: 10px auto 16px; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .clock { font-weight: bold; font-size: 15px; color: #1d4ed8; }
+  .now-label { color: #555; }
+  .now-subject { font-weight: bold; color: #1d4ed8; }
+  .holiday-banner { max-width: 1000px; margin: 10px auto; background: #fff3cd; border: 1px solid #ffe08a; color: #7a5b00; text-align: center; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px auto 0; font-size: 12px; background: #fff; }
+  td, th { border: 1px solid #000; padding: 4px; text-align: center; }
+  .timetable { table-layout: fixed; min-width: 700px; margin-top: 0; }
+  .timetable td, .timetable th { padding: 6px 4px; vertical-align: middle; word-wrap: break-word; transition: background-color 0.7s ease, color 0.7s ease; }
+  th { font-weight: bold; background: #f0f0f0; }
+  .time-col { width: 110px; font-weight: bold; background: #f0f0f0; }
+  .yellow { background-color: #FFFF00; }
+  .lunch { font-weight: bold; }
+  .subject-name { font-weight: bold; }
+  .small { font-size: 11px; color: #333; }
+  td.active-now { background-color: #2563eb !important; color: #fff !important; box-shadow: 0 0 0 2px #1d4ed8 inset; }
+  td.active-now .small { color: #e5e7eb; }
+  td.pulse { animation: pulseFill 0.7s ease; }
+  @keyframes pulseFill {
+    0% { transform: scale(0.94); }
+    50% { transform: scale(1.04); box-shadow: 0 0 14px rgba(37,99,235,0.55); }
+    100% { transform: scale(1); }
+  }
+  .legend td:nth-child(2), .legend td:nth-child(8) { text-align: left; }
+  .footer-table td { border: none; font-weight: bold; padding: 6px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>G H PATEL COLLEGE OF ENGINEERING &amp; TECHNOLOGY</h1>
+  <h2>The Charutar Vidya Mandal (CVM) University</h2>
+  <h3>Timetable For The EVEN Semester of Academic Year 2026-2027</h3>
+  <h3><b>Program: B.TECH. CSE(IoT)</b> &nbsp; <b>Semester: 4</b> &nbsp; <b>Div: A</b> &nbsp; <b>Batch: 1C11</b></h3>
+  <h3>Room No: A218 &nbsp; | &nbsp; Effective from 01st January 2027</h3>
+</div>
+
+<div class="status-bar">
+  <div><span class="now-label">Today:</span> <b id="today-name">--</b></div>
+  <div class="clock" id="live-clock">--:--:--</div>
+  <div><span class="now-label">Right now:</span> <span class="now-subject" id="now-subject">--</span></div>
+</div>
+
+<div class="holiday-banner" id="holiday-banner" style="display:none;">
+  🎉 Today is a holiday (Saturday/Sunday) — no live class highlighting.
+</div>
+
+<!-- data-day: 1=Mon ... 5=Fri, data-p: period number -->
+<div class="scroll">
+<table class="timetable">
+  <tr>
+    <th class="time-col">Time</th><th>MONDAY</th><th>TUESDAY</th><th>WEDNESDAY</th><th>THURSDAY</th><th>FRIDAY</th><th>SATURDAY</th>
+  </tr>
+  <tr>
+    <td class="time-col">9:05 to 9:55am</td>
+    <td data-day="1" data-p="1"></td>
+    <td data-day="2" data-p="1 2" class="yellow" rowspan="2"><div class="subject-name">Product Ideation (Lab)</div><div class="small">B208A | AD</div></td>
+    <td data-day="3" data-p="1"><div class="subject-name">Fundamentals of Microprocessor &amp; Microcontroller</div><div class="small">A218 | PM</div></td>
+    <td data-day="4" data-p="1"><div class="subject-name">Product Ideation</div><div class="small">A218 | AD</div></td>
+    <td data-day="5" data-p="1 2" class="yellow" rowspan="2"><div class="subject-name">Operating Systems (Lab)</div><div class="small">D303D | JP</div></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">10:00 to 10:50am</td>
+    <td data-day="1" data-p="2"></td>
+    <td data-day="3" data-p="2"><div class="subject-name">Operating Systems</div><div class="small">A218 | JP</div></td>
+    <td data-day="4" data-p="2"><div class="subject-name">Programming with Java</div><div class="small">A218 | DVM</div></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">10:55 to 11:45am</td>
+    <td data-day="1" data-p="3"><div class="subject-name">Fundamentals of Microprocessor &amp; Microcontroller</div><div class="small">A218 | PM</div></td>
+    <td data-day="2" data-p="3"><div class="subject-name">Operating Systems</div><div class="small">A218 | JP</div></td>
+    <td data-day="3" data-p="3"><div class="subject-name">Programming with Java</div><div class="small">A218 | DVM</div></td>
+    <td data-day="4" data-p="3 4" class="yellow" rowspan="2"><div class="subject-name">Programming with Java (Lab)</div><div class="small">D303E | DVM</div></td>
+    <td data-day="5" data-p="3"><div class="subject-name">Data Communication &amp; Networking</div><div class="small">A218 | DA</div></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">11:50 to 12:40pm</td>
+    <td data-day="1" data-p="4"><div class="subject-name">Data Communication &amp; Networking</div><div class="small">A218 | DA</div></td>
+    <td data-day="2" data-p="4"><div class="subject-name">Fundamentals of Microprocessor &amp; Microcontroller</div><div class="small">A218 | PM</div></td>
+    <td data-day="3" data-p="4"></td>
+    <td data-day="5" data-p="4"><div class="subject-name">Programming with Java</div><div class="small">A218 | DVM</div></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">12:40 to 1:25pm</td>
+    <td id="lunch" colspan="6" class="lunch">LUNCH BREAK</td>
+  </tr>
+  <tr>
+    <td class="time-col">1:25 to 2:15pm</td>
+    <td data-day="1" data-p="5"><div class="subject-name">Universal Human Values</div><div class="small">A218 | VMZ</div></td>
+    <td data-day="2" data-p="5"><div class="subject-name">Universal Human Values</div><div class="small">A218 | VMZ</div></td>
+    <td data-day="3" data-p="5"><div class="subject-name">Entrepreneurship Skills</div><div class="small">A218 | DHG</div></td>
+    <td data-day="4" data-p="5"></td>
+    <td data-day="5" data-p="5"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">2:20 to 3:10pm</td>
+    <td data-day="1" data-p="6"><div class="subject-name">Operating Systems</div><div class="small">A218 | JP</div></td>
+    <td data-day="2" data-p="6"></td>
+    <td data-day="3" data-p="6"><div class="subject-name">Data Communication &amp; Networking</div><div class="small">A218 | DA</div></td>
+    <td data-day="4" data-p="6"></td>
+    <td data-day="5" data-p="6"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">3:15 to 4:05pm</td>
+    <td data-day="1" data-p="7 8" class="yellow" rowspan="2"><div class="subject-name">Data Communication &amp; Networking (Lab)</div><div class="small">D303A | DA</div></td>
+    <td data-day="2" data-p="7"></td>
+    <td data-day="3" data-p="7 8" class="yellow" rowspan="2"><div class="subject-name">Fundamentals of Microprocessor &amp; Microcontroller (Lab)</div><div class="small">D308 | PM</div></td>
+    <td data-day="4" data-p="7"></td>
+    <td data-day="5" data-p="7"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="time-col">4:10 to 5:00pm</td>
+    <td data-day="2" data-p="8"></td>
+    <td data-day="4" data-p="8"></td>
+    <td data-day="5" data-p="8"></td>
+    <td></td>
+  </tr>
+</table>
+</div>
+
+<div class="scroll">
+<table class="legend">
+  <tr>
+    <th>SUBJECT CODE</th><th>NAME OF SUBJECT</th><th>L</th><th>T</th><th>P</th><th>C</th>
+    <th>SUBJECT CODE</th><th>NAME OF SUBJECT</th><th>L</th><th>T</th><th>P</th><th>C</th>
+  </tr>
+  <tr>
+    <td>102110401</td><td>Fundamentals of Microprocessor and Microcontroller</td><td>3</td><td>0</td><td>2</td><td>4</td>
+    <td>102003407</td><td>Entrepreneurship Skills</td><td>2</td><td>0</td><td>0</td><td>1</td>
+  </tr>
+  <tr>
+    <td>102040410</td><td>Operating Systems</td><td>3</td><td>0</td><td>2</td><td>4</td>
+    <td>102003408</td><td>Product Ideation</td><td>1</td><td>0</td><td>2</td><td>2</td>
+  </tr>
+  <tr>
+    <td>102043402</td><td>Data Communication and Networking</td><td>3</td><td>0</td><td>2</td><td>4</td>
+    <td>102003411</td><td>Universal Human Values</td><td>2</td><td>0</td><td>0</td><td>2</td>
+  </tr>
+  <tr>
+    <td>102040409</td><td>Programming with Java</td><td>3</td><td>0</td><td>2</td><td>4</td>
+    <td></td><td></td><td></td><td></td><td></td><td></td>
+  </tr>
+</table>
+</div>
+
+<table class="faculty">
+  <tr><td>PM - Mr. Parthesh Mankodi</td><td>JP - Mr. Jay Pandya</td><td>DA - Mr. Dipak Agrawal</td><td>DHG - Dr. Dipali Gajjar</td></tr>
+  <tr><td>DVM - Mr. Digvijsinh Mahida</td><td>VMZ - Dr. Vidhi Zala</td><td>HTC - Dr. Hetal Chudasama</td><td>AD - Dr. Amlan Das</td></tr>
+  <tr><td>MG - Mr. Mahek Gohil</td><td>RVG - Dr. Ravi Gandhi</td><td></td><td></td></tr>
+</table>
+
+<table class="footer-table">
+  <tr>
+    <td>Prepared by: MR. RAHUL PATEL / MS. KOMAL ROHIT</td>
+    <td>Verified by HOD: DR. NIKHIL GONDALIYA</td>
+    <td>Principal/Director: DR. KAUSHIK NATH</td>
+  </tr>
+</table>
+
+<script>
+(function () {
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  // [start, end] in minutes from midnight, period number (0 = lunch)
+  const slots = [
+    [545, 595, 1], [600, 650, 2], [655, 705, 3], [710, 760, 4], [760, 805, 0],
+    [805, 855, 5], [860, 910, 6], [915, 965, 7], [970, 1020, 8]
+  ];
+  let activeEl = null;
+
+  function update() {
+    const now = new Date();
+    const day = now.getDay();
+    const min = now.getHours() * 60 + now.getMinutes();
+    const holiday = day === 0 || day === 6;
+    const slot = holiday ? null : slots.find(s => min >= s[0] && min < s[1]);
+    let cell = null;
+    if (slot) {
+      cell = slot[2] === 0
+        ? document.getElementById("lunch")
+        : document.querySelector('td[data-day="' + day + '"][data-p~="' + slot[2] + '"]');
+    }
+
+    document.getElementById("today-name").textContent = dayNames[day];
+    document.getElementById("live-clock").textContent = now.toLocaleTimeString();
+    document.getElementById("holiday-banner").style.display = holiday ? "block" : "none";
+
+    if (cell !== activeEl) {
+      if (activeEl) activeEl.classList.remove("active-now", "pulse");
+      if (cell) {
+        cell.classList.add("active-now", "pulse");
+        setTimeout(() => cell.classList.remove("pulse"), 700);
+      }
+      activeEl = cell;
+    }
+
+    let text = holiday ? "Holiday" : "No class right now";
+    if (slot) {
+      const name = cell.querySelector(".subject-name");
+      const room = cell.querySelector(".small");
+      if (slot[2] === 0) text = "Lunch Break";
+      else text = (name ? name.textContent + " - " + room.textContent : "Free / No class") + " (Period " + slot[2] + ")";
+    }
+    document.getElementById("now-subject").textContent = text;
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+</script>
+
+</body>
+</html>
